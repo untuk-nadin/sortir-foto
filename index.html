@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sortir Foto</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Sortir Foto</h1>
+  <p>Pisahkan foto buram, kembar, dan mata merem. Foto diproses di perangkatmu, tidak diunggah ke server.</p>
+  <label id="drop">Pilih atau seret foto ke sini (JPG, PNG, WebP)
+    <input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+  <div class="drive">
+    <input id="link" type="url" placeholder="Tempel link folder atau foto Google Drive" aria-label="Link Google Drive">
+    <button id="load">Ambil dari Drive</button>
+  </div>
+  <div class="controls">
+    <label>Batas ketajaman <input id="blur" type="range" min="20" max="600" value="120"></label>
+    <label>Batas mata tertutup <input id="eye" type="range" min="30" max="80" value="50"></label>
+    <label>Kemiripan kembar <input id="dup" type="range" min="0" max="18" value="8"></label>
+  </div>
+  <p id="status" role="status"></p>
+  <button id="zip" disabled>Unduh foto terpilih (.zip)</button>
+  <h2>Terpilih</h2><div id="keep" class="grid"></div>
+  <h2>Disisihkan</h2><div id="drop-list" class="grid"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
